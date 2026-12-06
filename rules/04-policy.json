@@ -1,0 +1,209 @@
+{
+  "domain": "policy",
+  "title": "策略",
+  "cases": [
+    {
+      "id": "POL-01",
+      "name": "策略列表可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "10",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 0,
+              "msg": "策略总数为 0"
+            },
+            {
+              "path": "rows",
+              "op": "len_gt",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POL-02",
+      "name": "策略分页与字段一致",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "2",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows",
+              "op": "len_lt",
+              "value": 3,
+              "msg": "limit=2 却返回超过 2 行"
+            },
+            {
+              "path": "rows[0].id",
+              "op": "not_empty",
+              "msg": "策略缺少 id"
+            },
+            {
+              "path": "rows[0].payloadDisplayName",
+              "op": "not_empty",
+              "msg": "策略显示名称为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POL-03",
+      "name": "策略字段契约完整",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "20",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].id",
+              "op": "not_empty",
+              "msg": "首条策略缺少 id"
+            },
+            {
+              "path": "rows[0].payloadDisplayName",
+              "op": "not_empty",
+              "msg": "首条策略名称为空"
+            },
+            {
+              "path": "rows[0].policytype",
+              "op": "not_empty",
+              "msg": "首条策略缺少类型"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POL-04",
+      "name": "策略总数超过单页上限",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "50",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 50,
+              "msg": "策略总数不超过单页上限，无法验证翻页"
+            },
+            {
+              "path": "rows",
+              "op": "len_lt",
+              "value": 51,
+              "msg": "limit=50 却返回超过 50 行"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POL-05",
+      "name": "策略更新时间是毫秒时间戳",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "5",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].updateTime",
+              "op": "gt",
+              "value": 1000000000000,
+              "msg": "updateTime 不是毫秒时间戳（可能被误当成字符串时间）"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "POL-06",
+      "name": "策略分页生效",
+      "level": "P1",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "2",
+              "offset": "0"
+            }
+          },
+          "save": {
+            "firstPolicyId": "rows[0].id"
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 1,
+              "msg": "策略不足 2 条，无法校验翻页"
+            }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/policies",
+            "query": {
+              "limit": "2",
+              "offset": "1"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].id",
+              "op": "ne",
+              "value": "${firstPolicyId}",
+              "msg": "offset=1 与 offset=0 首条策略相同，分页可能未生效"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

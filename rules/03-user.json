@@ -1,0 +1,418 @@
+{
+  "domain": "user",
+  "title": "用户与组织",
+  "cases": [
+    {
+      "id": "USR-01",
+      "name": "组织内用户列表可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "10",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 0,
+              "msg": "组织 1 下用户总数为 0"
+            },
+            {
+              "path": "rows",
+              "op": "len_gt",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-02",
+      "name": "用户关键字段完整",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "20"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].id",
+              "op": "gt",
+              "value": 0,
+              "msg": "用户缺少 id"
+            },
+            {
+              "path": "rows[0].loginId",
+              "op": "not_empty",
+              "msg": "用户 loginId 为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-03",
+      "name": "用户字段契约完整",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "10",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].id",
+              "op": "not_empty",
+              "msg": "首个用户缺少 id"
+            },
+            {
+              "path": "rows[0].loginId",
+              "op": "not_empty",
+              "msg": "首个用户缺少登录名"
+            },
+            {
+              "path": "rows[0].status",
+              "op": "not_empty",
+              "msg": "首个用户缺少状态"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-04",
+      "name": "用户分页生效",
+      "level": "P1",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "2",
+              "offset": "0"
+            }
+          },
+          "save": {
+            "firstUserId": "rows[0].id"
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 1,
+              "msg": "用户不足 2 个，无法校验翻页"
+            }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "2",
+              "offset": "1"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].id",
+              "op": "ne",
+              "value": "${firstUserId}",
+              "msg": "offset=1 与 offset=0 首个用户相同，分页可能未生效"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-05",
+      "name": "用户归属组织与查询条件一致",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users",
+            "query": {
+              "groupId": "1",
+              "limit": "10",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].groupId",
+              "op": "eq",
+              "value": 1,
+              "msg": "按 groupId=1 查询却返回其它组织用户"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-06",
+      "name": "组织详情可获取",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/groups/1"
+          },
+          "assert": [
+            {
+              "path": "id",
+              "op": "eq",
+              "value": 1,
+              "msg": "根组织 id 不是 1"
+            },
+            {
+              "path": "name",
+              "op": "not_empty",
+              "msg": "根组织名称为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-07",
+      "name": "标签列表可获取",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/labels/1/all",
+            "query": {
+              "limit": "50",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 0,
+              "msg": "标签总数为 0"
+            },
+            {
+              "path": "rows[0].name",
+              "op": "not_empty",
+              "msg": "标签名称为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "USR-08",
+      "name": "新建用户成功且字段正确",
+      "level": "P1",
+      "destructive": true,
+      "steps": [
+        {
+          "name": "创建用户",
+          "request": {
+            "method": "POST",
+            "path": "/mdm/users",
+            "body": {
+              "loginId": "utas_${__uniq}",
+              "name": "UniTest 自动账号",
+              "password": "${__testPassword}",
+              "groupId": 1,
+              "mail": "",
+              "mobile": "",
+              "userType": 0,
+              "type": 0
+            }
+          },
+          "save": {
+            "newUserId": "userId"
+          },
+          "assert": [
+            {
+              "path": "userId",
+              "op": "gt",
+              "value": 0,
+              "msg": "创建用户未返回 userId"
+            }
+          ]
+        },
+        {
+          "name": "按 id 精确查询",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users/${newUserId}"
+          },
+          "assert": [
+            {
+              "path": "loginId",
+              "op": "eq",
+              "value": "utas_${__uniq}",
+              "msg": "新建用户的登录名与提交值不一致"
+            },
+            {
+              "path": "name",
+              "op": "eq",
+              "value": "UniTest 自动账号",
+              "msg": "新建用户的名称与提交值不一致"
+            }
+          ]
+        },
+        {
+          "name": "删除回收",
+          "request": {
+            "method": "DELETE",
+            "path": "/mdm/users",
+            "body": {
+              "userIds": "${newUserId}"
+            }
+          },
+          "assert": [
+            {
+              "path": "status",
+              "op": "eq",
+              "value": 200,
+              "msg": "删除用户失败，可能残留测试账号"
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "兜底清理",
+          "request": {
+            "method": "DELETE",
+            "path": "/mdm/users",
+            "body": {
+              "userIds": "${newUserId}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "USR-09",
+      "name": "删除用户后不可再查询",
+      "level": "P1",
+      "destructive": true,
+      "steps": [
+        {
+          "name": "创建用户",
+          "request": {
+            "method": "POST",
+            "path": "/mdm/users",
+            "body": {
+              "loginId": "utas_${__uniq}",
+              "name": "UniTest 自动账号",
+              "password": "${__testPassword}",
+              "groupId": 1,
+              "mail": "",
+              "mobile": "",
+              "userType": 0,
+              "type": 0
+            }
+          },
+          "save": {
+            "newUserId": "userId"
+          },
+          "assert": [
+            {
+              "path": "userId",
+              "op": "gt",
+              "value": 0,
+              "msg": "创建用户未返回 userId"
+            }
+          ]
+        },
+        {
+          "name": "删除前确认存在",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users/${newUserId}"
+          },
+          "assert": [
+            {
+              "path": "loginId",
+              "op": "eq",
+              "value": "utas_${__uniq}",
+              "msg": "删除前就查不到该用户"
+            }
+          ]
+        },
+        {
+          "name": "删除用户",
+          "request": {
+            "method": "DELETE",
+            "path": "/mdm/users",
+            "body": {
+              "userIds": "${newUserId}"
+            }
+          },
+          "assert": [
+            {
+              "path": "status",
+              "op": "eq",
+              "value": 200,
+              "msg": "删除用户失败，可能残留测试账号"
+            }
+          ]
+        },
+        {
+          "name": "删除后复查应查不到",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/users/${newUserId}",
+            "expectStatus": 400
+          },
+          "assert": [
+            {
+              "path": "status",
+              "op": "eq",
+              "value": 400,
+              "msg": "删除后仍能查到该用户，删除未真正生效"
+            }
+          ]
+        }
+      ],
+      "cleanup": [
+        {
+          "name": "兜底清理",
+          "request": {
+            "method": "DELETE",
+            "path": "/mdm/users",
+            "body": {
+              "userIds": "${newUserId}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

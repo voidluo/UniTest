@@ -1,0 +1,50 @@
+{
+  "domain": "login",
+  "title": "登录鉴权",
+  "cases": [
+    {
+      "id": "LGN-01",
+      "name": "管理员登录并进入管理台",
+      "level": "P0",
+      "steps": [
+        {
+          "name": "登录后访问设备接口",
+          "request": { "method": "GET", "path": "/mdm/devices", "query": { "limit": "1", "offset": "0" } },
+          "assert": [
+            { "path": "status", "op": "eq", "value": 200, "msg": "登录后应能访问设备接口" },
+            { "path": "total", "op": "gte", "value": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LGN-02",
+      "name": "未授权请求被拒绝",
+      "level": "P0",
+      "steps": [
+        {
+          "name": "不带令牌访问设备接口",
+          "request": { "method": "GET", "path": "/mdm/devices", "auth": "none" },
+          "assert": [
+            { "path": "status", "op": "in", "value": [401, 403], "msg": "未授权访问应返回 401/403" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LGN-03",
+      "name": "会话可访问受保护资源",
+      "level": "P0",
+      "steps": [
+        {
+          "name": "读取授权信息",
+          "request": { "method": "GET", "path": "/mdm/settings/license" },
+          "assert": [
+            { "path": "status", "op": "eq", "value": 200 },
+            { "path": "emmLicenseInfo.licenseResult", "op": "eq", "value": true, "msg": "授权校验未通过" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>UniTest · 界面效果图 v2</title>
+<style>
+  :root {
+    --bg: #f1f3f7;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f3f6fa;
+    --line: #e4e8ee;
+    --line-soft: #eef1f5;
+    --text: #1c2532;
+    --muted: #667085;
+    --faint: #98a2b3;
+    --blue: #3568e8;
+    --blue-dark: #2557d6;
+    --blue-soft: #eef3ff;
+    --blue-line: #b9cdff;
+    --green: #22b35a;
+    --ok: #1a9d55;
+    --ok-bg: #e9f7ef;
+    --bad: #d64545;
+    --bad-bg: #fdf0f0;
+    --warn: #c8871c;
+    --warn-bg: #fdf6e8;
+    --run: #3568e8;
+    --radius: 9px;
+    --shadow: 0 16px 44px rgba(24, 34, 52, .13), 0 2px 6px rgba(24, 34, 52, .05);
+  }
+  html[data-theme="dark"] {
+    --bg: #0d1219;
+    --surface: #161e29;
+    --surface-2: #1b2531;
+    --surface-3: #202b39;
+    --line: #2c3847;
+    --line-soft: #243040;
+    --text: #e7edf5;
+    --muted: #9aa8ba;
+    --faint: #6e7d91;
+    --blue: #5186ff;
+    --blue-dark: #3f72ef;
+    --blue-soft: #1e2d4c;
+    --blue-line: #33559b;
+    --green: #2fbf68;
+    --ok: #43bd7c;
+    --ok-bg: #17352a;
+    --bad: #e87373;
+    --bad-bg: #3b2226;
+    --warn: #e0ac54;
+    --warn-bg: #3a2f1b;
+    --run: #5186ff;
+    --shadow: 0 16px 44px rgba(0, 0, 0, .45);
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 12.5px/1.55 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 22px 20px 34px;
+  }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  .stage { width: 100%; max-width: 1240px; margin: 0 auto; }
+
+  /* ===== 窗口 chrome ===== */
+  .win {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .titlebar {
+    height: 34px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px 0 11px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+  }
+  .tb-left { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .app-ico {
+    width: 17px; height: 17px; border-radius: 50%; background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-size: 10px; font-weight: 700;
+  }
+  .tb-btns { display: flex; }
+  .tb-btns button {
+    width: 38px; height: 26px; border: 0; background: transparent; color: var(--muted);
+    display: grid; place-items: center; border-radius: 4px;
+  }
+  .tb-btns button:hover { background: var(--line); }
+  .tb-btns button.close:hover { background: #d64545; color: #fff; }
+
+  /* ===== 顶部工具条 ===== */
+  .toolbar {
+    display: flex; align-items: center; gap: 9px; padding: 8px 12px;
+    border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .brand { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+  .brand .app-ico { width: 19px; height: 19px; font-size: 11px; }
+  .conn { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ok); white-space: nowrap; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); flex: 0 0 7px; }
+  .dot.idle { background: var(--faint); }
+  .env-mini { font-size: 11px; color: var(--faint); white-space: nowrap; }
+  .spacer { flex: 1; }
+
+  .switch-wrap { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .seg { display: flex; padding: 2px; background: var(--surface-3); border: 1px solid var(--line); border-radius: 7px; }
+  .seg button {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 3px 9px; font-size: 11px; border-radius: 5px;
+  }
+  .seg button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.09); font-weight: 600; }
+
+  .vline { width: 1px; height: 22px; background: var(--line); flex: 0 0 1px; }
+
+  .tbtn {
+    display: inline-flex; align-items: center; gap: 5px; height: 29px; padding: 0 9px;
+    border: 1px solid var(--line); border-radius: 7px; background: var(--surface);
+    color: var(--muted); font-size: 11.5px; white-space: nowrap;
+  }
+  .tbtn:hover { background: var(--surface-2); color: var(--text); }
+  .tbtn svg { flex: 0 0 auto; }
+
+  .btn-group { display: flex; gap: 2px; padding: 2px; background: var(--surface-3); border: 1px solid var(--line); border-radius: 8px; }
+  .icon-btn {
+    width: 28px; height: 26px; border: 0; border-radius: 6px; background: transparent;
+    color: var(--muted); display: grid; place-items: center;
+  }
+  .icon-btn:hover:not(:disabled) { background: var(--surface); color: var(--text); }
+  .icon-btn:disabled { opacity: .32; cursor: not-allowed; }
+  .icon-btn.primary { background: var(--blue); color: #fff; }
+  .icon-btn.primary:hover:not(:disabled) { background: var(--blue-dark); }
+  .icon-btn.primary:disabled { background: #adbcd8; color: #fff; opacity: 1; }
+  .icon-btn.paused { color: var(--warn); background: var(--warn-bg); }
+
+  /* ===== 统计条 ===== */
+  .stats {
+    display: flex; align-items: center; gap: 20px; padding: 7px 14px;
+    border-bottom: 1px solid var(--line); background: var(--surface-2);
+  }
+  .stat { display: flex; align-items: baseline; gap: 6px; font-size: 11px; color: var(--faint); }
+  .stat .v { font-size: 15px; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .stat.ok .v { color: var(--ok); }
+  .stat.bad .v { color: var(--bad); }
+  .stat.mute .v { color: var(--muted); }
+  .progress-wrap { margin-left: auto; display: flex; align-items: center; gap: 9px; min-width: 230px; }
+  .progress { flex: 1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .progress .bar { height: 100%; width: 100%; background: var(--ok); border-radius: 3px; transition: width .25s ease, background .25s ease; }
+  .pct { font-size: 11px; color: var(--muted); width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* ===== 三栏 ===== */
+  .main3 { display: flex; min-height: 392px; border-bottom: 1px solid var(--line); }
+
+  .pane { display: flex; flex-direction: column; min-width: 0; }
+  .pane.left { width: 196px; flex: 0 0 196px; border-right: 1px solid var(--line); }
+  .pane.center { flex: 1; background: var(--surface-2); padding: 12px 14px; }
+  .pane.right { width: 216px; flex: 0 0 216px; border-left: 1px solid var(--line); }
+
+  .pane-head {
+    display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px;
+    font-size: 12.5px; font-weight: 650;
+  }
+  .pane-head .sub { font-size: 11px; font-weight: 400; color: var(--faint); }
+  .pane-head .right-links { margin-left: auto; display: flex; gap: 9px; }
+  .link { border: 0; background: transparent; color: var(--blue); font-size: 11px; padding: 0; }
+  .link:hover { text-decoration: underlined; }
+  .pane-note { padding: 0 12px 10px; font-size: 11px; color: var(--faint); line-height: 1.7; }
+
+  .side-item {
+    display: flex; align-items: center; gap: 7px; width: calc(100% - 16px); margin: 1px 8px;
+    height: 30px; padding: 0 8px; border: 0; border-left: 2px solid transparent;
+    border-radius: 6px; background: transparent; color: var(--muted); font-size: 12px; text-align: left;
+  }
+  .side-item:hover { background: var(--surface-3); color: var(--text); }
+  .side-item.active { background: var(--blue-soft); color: var(--blue-dark); border-left-color: var(--blue); font-weight: 600; }
+  .side-item .n { margin-left: auto; font-size: 10.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .side-item.active .n { color: var(--blue); }
+  .side-item.dim { color: var(--faint); opacity: .72; }
+  .side-item.dim .n { font-size: 10px; }
+  .side-foot { margin-top: auto; padding: 10px 12px; border-top: 1px solid var(--line-soft); font-size: 10.5px; color: var(--faint); word-break: break-all; line-height: 1.6; }
+
+  /* 中间配置卡片 */
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .panel-head {
+    display: flex; align-items: center; gap: 8px; padding: 9px 12px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .panel-title { font-size: 12.5px; font-weight: 650; }
+  .tpl-tools { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+  .sel {
+    height: 28px; min-width: 168px; padding: 0 26px 0 9px;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface-2) url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2398a2b3' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 9px center;
+    color: var(--text); font-size: 11.5px; appearance: none; outline: none;
+  }
+  .sel:focus { border-color: var(--blue-line); }
+  .mini {
+    height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface); color: var(--muted); font-size: 11.5px;
+  }
+  .mini:hover { background: var(--surface-2); color: var(--text); }
+  .mini.danger:hover { color: var(--bad); border-color: var(--bad); }
+  .tpl-state { font-size: 10.5px; color: var(--faint); white-space: nowrap; }
+  .tpl-state.dirty { color: var(--warn); }
+
+  .panel-body { padding: 12px; }
+
+  .drop {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1px dashed var(--blue-line); border-radius: 7px; background: var(--blue-soft);
+  }
+  .drop-ico {
+    width: 26px; height: 26px; border-radius: 6px; background: var(--surface);
+    border: 1px solid var(--line); display: grid; place-items: center; color: var(--blue); flex: 0 0 26px;
+  }
+  .drop-txt { min-width: 0; }
+  .drop-txt b { display: block; font-size: 11.5px; font-weight: 600; }
+  .drop-txt span { font-size: 10.5px; color: var(--faint); }
+  .drop-btns { margin-left: auto; display: flex; gap: 6px; flex: 0 0 auto; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  .inp {
+    height: 30px; width: 100%; padding: 0 9px; outline: none;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+    color: var(--text); font-size: 11.5px;
+  }
+  .inp:focus { border-color: var(--blue-line); box-shadow: 0 0 0 3px rgba(53,104,232,.08); }
+  .inp::placeholder { color: var(--faint); }
+
+  .group-title {
+    display: flex; align-items: center; gap: 8px; margin: 16px 0 9px;
+    font-size: 11.5px; font-weight: 650;
+  }
+  .group-title .inline-fields { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .inline-fields label { font-size: 10.5px; color: var(--faint); font-weight: 400; }
+  .inline-fields .inp { width: 62px; height: 26px; text-align: center; }
+
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mode {
+    position: relative; display: flex; gap: 8px; align-items: flex-start;
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px;
+    background: var(--surface); text-align: left; color: var(--text);
+  }
+  .mode:hover { background: var(--surface-2); }
+  .mode.on { border-color: var(--blue); background: var(--blue-soft); box-shadow: 0 0 0 2px rgba(53,104,232,.09); }
+  .radio {
+    width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--faint);
+    flex: 0 0 13px; margin-top: 2px; position: relative;
+  }
+  .mode.on .radio { border-color: var(--blue); }
+  .mode.on .radio::after {
+    content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--blue);
+  }
+  .mode-txt b { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.4; }
+  .mode-txt span { display: block; font-size: 10.5px; color: var(--faint); line-height: 1.45; margin-top: 2px; }
+  .rec {
+    position: absolute; top: 7px; right: 8px; font-size: 9.5px; color: var(--blue);
+    background: var(--surface); border: 1px solid var(--blue-line); border-radius: 4px; padding: 0 4px;
+  }
+
+  .sw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; margin-top: 4px; }
+  .sw-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+  .sw-txt { min-width: 0; }
+  .sw-txt b { display: block; font-size: 11px; font-weight: 600; line-height: 1.4; }
+  .sw-txt span { display: block; font-size: 10px; color: var(--faint); line-height: 1.4; }
+  .toggle { margin-left: auto; flex: 0 0 auto; position: relative; width: 30px; height: 17px; }
+  .toggle input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+  .toggle .track {
+    position: absolute; inset: 0; border-radius: 9px; background: #cfd5de;
+    transition: background .16s ease;
+  }
+  .toggle .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px;
+    border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2);
+    transition: transform .16s ease;
+  }
+  .toggle input:checked + .track { background: var(--green); }
+  .toggle input:checked + .track::after { transform: translateX(13px); }
+  html[data-theme="dark"] .toggle input:not(:checked) + .track { background: #3d495a; }
+
+  .panel-foot {
+    display: flex; align-items: center; gap: 7px; margin-top: 14px;
+    padding-top: 12px; border-top: 1px solid var(--line-soft);
+  }
+  .tags { display: flex; gap: 6px; }
+  .tag {
+    font-size: 10.5px; padding: 4px 9px; border: 1px solid var(--line);
+    border-radius: 5px; background: var(--surface-2); color: var(--muted);
+  }
+  .tag.ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+  .tag.bad { color: var(--bad); background: var(--bad-bg); border-color: transparent; }
+  .run-main {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+    height: 32px; padding: 0 15px; border: 0; border-radius: 7px;
+    background: var(--blue); color: #fff; font-size: 12px; font-weight: 600;
+    box-shadow: 0 2px 6px rgba(53,104,232,.25);
+  }
+  .run-main:hover:not(:disabled) { background: var(--blue-dark); }
+  .run-main:disabled { background: #a9bbdc; box-shadow: none; cursor: not-allowed; }
+
+  /* 右栏诊断 */
+  .check-list { padding: 0 12px; }
+  .check-item { display: flex; align-items: center; gap: 7px; padding: 6px 0; font-size: 11.5px; color: var(--muted); }
+  .check-item .ci { width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 15px; }
+  .check-item .ci.ok { background: var(--ok-bg); color: var(--ok); }
+  .check-item .ci.warn { background: var(--warn-bg); color: var(--warn); }
+  .check-item .cv { margin-left: auto; font-size: 10.5px; color: var(--faint); }
+  .empty {
+    margin: 8px 12px 0; padding: 16px 10px; border: 1px solid var(--line-soft);
+    border-radius: 7px; text-align: center; color: var(--faint); font-size: 11px; line-height: 1.75;
+  }
+  .empty .pulse { font-size: 20px; color: var(--faint); opacity: .55; display: block; margin-bottom: 6px; }
+  .tpl-card { margin: 12px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); }
+  .tpl-card .k { font-size: 10px; color: var(--faint); }
+  .tpl-card .v { font-size: 12px; font-weight: 600; margin-top: 2px; }
+  .tpl-card .d { font-size: 10.5px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
+
+  /* ===== 用例清单 ===== */
+  .cases-head {
+    display: flex; align-items: center; gap: 9px; padding: 8px 14px;
+    border-bottom: 1px solid var(--line-soft); background: var(--surface);
+  }
+  .cases-head .ttl { font-size: 12.5px; font-weight: 650; }
+  .search {
+    display: flex; align-items: center; gap: 6px; height: 27px; padding: 0 9px;
+    border: 1px solid var(--line); border-radius: 6px; color: var(--faint); width: 210px;
+    background: var(--surface);
+  }
+  .search input { border: 0; outline: none; background: transparent; font: inherit; font-size: 11.5px; color: var(--text); width: 100%; }
+  .search input::placeholder { color: var(--faint); }
+  .chip { height: 25px; padding: 0 10px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 11px; }
+  .chip.on { background: var(--bad-bg); border-color: transparent; color: var(--bad); }
+  .count-hint { margin-left: auto; font-size: 11px; color: var(--faint); }
+  .table-wrap { overflow: auto; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  thead th {
+    position: sticky; top: 0; z-index: 1; background: var(--surface-2);
+    text-align: left; font-weight: 500; font-size: 10.5px; color: var(--faint);
+    padding: 7px 12px; border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  tbody td { padding: 6px 12px; border-bottom: 1px solid var(--line-soft); }
+  tbody tr:hover td { background: var(--surface-2); }
+  tbody tr.fail td { background: var(--bad-bg); }
+  tbody tr.fail:hover td { background: var(--bad-bg); }
+  .mono { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 11px; }
+  .case-name { color: var(--text); }
+  .lvl { display: inline-block; min-width: 24px; text-align: center; font-size: 9.5px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+  .lvl.p0 { color: var(--blue-dark); border-color: var(--blue-line); background: var(--blue-soft); }
+  .kind { font-size: 10px; color: var(--faint); }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: 0 0 6px; }
+  .badge.pass { color: var(--ok); } .badge.pass i { background: var(--ok); }
+  .badge.fail { color: var(--bad); } .badge.fail i { background: var(--bad); }
+  .badge.skip { color: var(--warn); } .badge.skip i { background: var(--warn); }
+  .badge.idle { color: var(--faint); } .badge.idle i { background: #d3d8df; }
+  .badge.running { color: var(--run); } .badge.running i { background: var(--run); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  .ms { color: var(--faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  .msg { color: var(--bad); font-size: 11px; }
+
+  /* ===== 日志 ===== */
+  .log-head {
+    display: flex; align-items: center; gap: 8px; padding: 6px 14px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft);
+    background: var(--surface-2);
+  }
+  .log-head .caret { color: var(--muted); font-size: 12px; }
+  .log-head .ttl { font-size: 11.5px; font-weight: 600; }
+  .log-head .sub { font-size: 10.5px; color: var(--faint); }
+  .log-body {
+    height: 92px; overflow: auto; padding: 7px 14px; background: var(--surface);
+    font: 11px/1.65 ui-monospace, SFMono-Regular, Consolas, "Microsoft YaHei", monospace;
+    color: var(--muted);
+  }
+  .log-body .l { white-space: nowrap; }
+  .log-body .ts { color: var(--faint); }
+  .log-body .tag { font-weight: 600; }
+  .log-body .tag.SYS { color: var(--blue); }
+  .log-body .tag.TPL { color: #8b5cf6; }
+  .log-body .tag.RUN { color: var(--muted); }
+  .log-body .tag.PASS { color: var(--ok); }
+  .log-body .tag.FAIL { color: var(--bad); }
+
+  /* 状态栏 */
+  .statusbar {
+    height: 28px; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+    border-top: 1px solid var(--line); background: var(--surface-2);
+    font-size: 11px; color: var(--muted);
+  }
+  .statusbar .path { margin-left: auto; color: var(--faint); font-size: 10.5px; }
+  .hint { text-align: center; color: var(--faint); font-size: 11.5px; margin-top: 12px; }
+  .hint b { color: var(--muted); font-weight: 600; }
+
+  /* toast / 对话框 */
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 12px);
+    background: #1c2532; color: #fff; font-size: 12px; padding: 9px 15px; border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.24); opacity: 0; pointer-events: none; transition: all .2s ease; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .mask {
+    position: fixed; inset: 0; z-index: 60; background: rgba(16, 22, 32, .34);
+    display: none; align-items: center; justify-content: center;
+  }
+  .mask.show { display: flex; }
+  .dlg { width: 520px; background: var(--surface); border-radius: 10px; box-shadow: 0 26px 70px rgba(0,0,0,.3); overflow: hidden; }
+  .dlg.narrow { width: 420px; }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .dlg-head h3 { margin: 0; font-size: 13px; font-weight: 650; }
+  .dlg-head .sub { font-size: 10.5px; color: var(--faint); font-weight: 400; margin-top: 2px; }
+  .dlg-close { width: 26px; height: 26px; border: 0; background: transparent; color: var(--muted); border-radius: 6px; display: grid; place-items: center; }
+  .dlg-close:hover { background: var(--line-soft); color: var(--text); }
+  .dlg-body { padding: 15px 18px 4px; }
+  .row { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .row > label { font-size: 11.5px; color: var(--muted); }
+  .row .inp { height: 31px; font-size: 12px; }
+  .pwd-wrap { position: relative; }
+  .pwd-wrap .inp { padding-right: 40px; }
+  .eye { position: absolute; right: 3px; top: 3px; width: 25px; height: 25px; border: 0; border-radius: 5px; background: transparent; color: var(--faint); display: grid; place-items: center; }
+  .eye:hover { background: var(--line-soft); }
+  .hint-line { font-size: 10.5px; color: var(--faint); margin: -3px 0 11px 86px; }
+  .check { display: flex; align-items: center; gap: 7px; margin: 0 0 12px 86px; font-size: 11.5px; color: var(--muted); }
+  .check input { width: 13px; height: 13px; accent-color: var(--blue); }
+  .dlg-info { background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; font-size: 10.5px; color: var(--muted); line-height: 1.8; }
+  .dlg-info code { font-size: 10px; color: var(--faint); word-break: break-all; }
+  .dlg-foot { display: flex; align-items: center; gap: 8px; padding: 12px 18px 14px; border-top: 1px solid var(--line-soft); margin-top: 14px; }
+  .test-msg { font-size: 11px; margin-right: auto; color: var(--muted); }
+  .test-msg.ok { color: var(--ok); }
+  .test-msg.err { color: var(--bad); }
+  .btn {
+    height: 30px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--surface); color: var(--text); font-size: 11.5px;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-dark); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="win">
+    <div class="titlebar">
+      <div class="tb-left"><span class="app-ico">U</span><span>UniTest — MDM 自动化测试工具</span></div>
+      <div class="tb-btns">
+        <button title="最小化"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5h7" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        <button title="最大化"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="1" stroke="currentColor" stroke-width="1.1" fill="none"/></svg></button>
+        <button class="close" title="关闭"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
+    </div>
+
+    <!-- 顶部工具条 -->
+    <div class="toolbar">
+      <div class="brand"><span class="app-ico">U</span>UniTest 运维台</div>
+      <div class="vline"></div>
+      <div class="conn"><span class="dot" id="envDot"></span>管理台已连接</div>
+      <span class="env-mini" id="envMini">mdm.example.com:443 · mdm / admin</span>
+      <div class="spacer"></div>
+
+      <label class="switch-wrap">自动保存结果
+        <span class="toggle"><input type="checkbox" id="autosave" checked><span class="track"></span></span>
+      </label>
+      <div class="seg" id="themeSeg" role="group" aria-label="主题">
+        <button data-theme="auto">自动</button>
+        <button data-theme="light" class="on">浅色</button>
+        <button data-theme="dark">深色</button>
+      </div>
+      <div class="vline"></div>
+
+      <div class="btn-group" role="group" aria-label="执行控制">
+        <button class="icon-btn primary" id="btnPlay" title="运行">
+          <svg width="13" height="13" viewBox="0 0 16 16"><path d="M4.6 3.1v9.8c0 .5.56.8.98.53l7.3-4.9a.62.62 0 0 0 0-1.06l-7.3-4.9a.63.63 0 0 0-.98.53Z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btnPause" title="暂停" disabled>
+          <svg width="13" height="13" viewBox="0 0 16 16"><rect x="4.3" y="3.3" width="2.7" height="9.4" rx=".8" fill="currentColor"/><rect x="9" y="3.3" width="2.7" height="9.4" rx=".8" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btnStop" title="停止" disabled>
+          <svg width="13" height="13" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1.4" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="btnReset" title="重置">
+          <svg width="13" height="13" viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M13 2.6v3.1H9.9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <button class="tbtn" id="btnReload" title="重新加载规则文件">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.6v3.1H9.9"/></svg>
+        重载规则
+      </button>
+      <button class="tbtn" id="btnExport" title="导出测试结果为 Excel">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.6v6.6"/><path d="M5.3 6.6 8 9.3l2.7-2.7"/><path d="M3 11.2v1.3c0 .5.4.9.9.9h8.2c.5 0 .9-.4.9-.9v-1.3"/></svg>
+        导出 Excel
+      </button>
+      <button class="tbtn" id="btnCfg" title="连接配置（保存网站地址与账号）">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="2.1"/><path d="M8 2.2v1.5M8 12.3v1.5M2.2 8h1.5M12.3 8h1.5M3.9 3.9l1.1 1.1M11 11l1.1 1.1M12.1 3.9L11 5M5 11l-1.1 1.1"/></svg>
+        连接配置
+      </button>
+    </div>
+
+    <!-- 统计 -->
+    <div class="stats">
+      <div class="stat mute"><span class="v" id="sTotal">17</span>用例总数</div>
+      <div class="stat ok"><span class="v" id="sPass">17</span>通过</div>
+      <div class="stat bad"><span class="v" id="sFail">0</span>失败</div>
+      <div class="stat mute"><span class="v" id="sSkip">0</span>跳过</div>
+      <div class="stat mute"><span class="v" id="sTime">1.27s</span>耗时</div>
+      <div class="progress-wrap">
+        <div class="progress"><div class="bar" id="bar"></div></div>
+        <div class="pct" id="pct">100%</div>
+      </div>
+    </div>
+
+    <!-- 三栏主体 -->
+    <div class="main3">
+      <!-- 左：测试域 -->
+      <aside class="pane left">
+        <div class="pane-head">测试域 <span class="sub" id="sideCount">17 条</span>
+          <span class="right-links"><button class="link" id="sideAll">全选</button><button class="link" id="sideNone">全不选</button></span>
+        </div>
+        <div id="sideList"></div>
+        <div class="pane-note">选择测试域可过滤下方用例清单；灰显的域暂无规则文件。</div>
+        <div class="side-foot">规则目录<br><span id="sidePath">D:\program\UniTest\rules</span></div>
+      </aside>
+
+      <!-- 中：运行与用例配置 -->
+      <section class="pane center">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">运行与用例配置</span>
+            <div class="tpl-tools">
+              <span class="tpl-state" id="tplState">未选择模板</span>
+              <select class="sel" id="tplSel" aria-label="选择测试模板"></select>
+              <button class="mini" id="btnTplSave" title="把当前配置保存为模板">存为模板</button>
+              <button class="mini danger" id="btnTplDel" title="删除当前选中的自定义模板">删除</button>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="drop">
+              <span class="drop-ico">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2.8"/><path d="M5.2 5.6 8 2.8l2.8 2.8"/><path d="M2.8 10.8v2.1c0 .5.4.9.9.9h8.6c.5 0 .9-.4.9-.9v-2.1"/></svg>
+              </span>
+              <span class="drop-txt">
+                <b>拖入 rules/*.json 规则文件，或点击选择</b>
+                <span>自动解析用例编号、步骤、请求与断言；修改后无需重新编译 exe</span>
+              </span>
+              <span class="drop-btns">
+                <button class="mini" id="btnPick">选择规则</button>
+                <button class="mini" id="btnClearRules">清除</button>
+              </span>
+            </div>
+
+            <div class="field-row">
+              <div class="field"><label>规则目录</label><input class="inp" id="fRuleDir" value="rules/" spellcheck="false"></div>
+              <div class="field"><label>用例过滤（编号 / 名称关键字）</label><input class="inp" id="fFilter" placeholder="例如 DEV-0，留空为全部" spellcheck="false"></div>
+            </div>
+
+            <div class="group-title">执行模式与自动化策略
+              <span class="inline-fields">
+                <label>并发数</label><input class="inp" id="fPar" value="4" inputmode="numeric">
+                <label>超时(ms)</label><input class="inp" id="fTimeout" value="15000" inputmode="numeric">
+              </span>
+            </div>
+
+            <div class="modes" id="modes">
+              <button class="mode on" data-mode="all">
+                <span class="radio"></span>
+                <span class="mode-txt"><b>全量回归</b><span>执行当前范围内全部用例</span></span>
+                <span class="rec">推荐</span>
+              </button>
+              <button class="mode" data-mode="p0">
+                <span class="radio"></span>
+                <span class="mode-txt"><b>P0 冒烟</b><span>只执行核心链路 P0 用例</span></span>
+              </button>
+              <button class="mode" data-mode="selected">
+                <span class="radio"></span>
+                <span class="mode-txt"><b>仅选中域</b><span>只跑左栏勾选的测试域</span></span>
+              </button>
+            </div>
+
+            <div class="sw-grid" id="swGrid">
+              <label class="sw-row"><span class="sw-txt"><b>失败自动留痕</b><span>保存截图与接口请求 / 响应报文</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="trace" checked><span class="track"></span></span></label>
+              <label class="sw-row"><span class="sw-txt"><b>失败自动重试</b><span>最多 1 次，避免网络抖动误报</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="retry"><span class="track"></span></span></label>
+              <label class="sw-row"><span class="sw-txt"><b>跳过破坏性用例</b><span>屏蔽注册、擦除、锁屏类操作</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="safe" checked><span class="track"></span></span></label>
+              <label class="sw-row"><span class="sw-txt"><b>完成后自动导出 Excel</b><span>结果写入 reports/ 目录</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="autoExport"><span class="track"></span></span></label>
+              <label class="sw-row"><span class="sw-txt"><b>接口报文写入日志</b><span>在底部实时输出请求摘要</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="log" checked><span class="track"></span></span></label>
+              <label class="sw-row"><span class="sw-txt"><b>仅看失败</b><span>用例清单只显示未通过项</span></span>
+                <span class="toggle"><input type="checkbox" data-sw="onlyFail"><span class="track"></span></span></label>
+            </div>
+
+            <div class="panel-foot">
+              <div class="tags">
+                <span class="tag ok" id="tagPass">通过 17</span>
+                <span class="tag" id="tagFail">失败 0</span>
+                <span class="tag" id="tagSkip">跳过 0</span>
+              </div>
+              <button class="run-main" id="btnRunMain">
+                <svg width="13" height="13" viewBox="0 0 16 16"><path d="M8.6 1.8 3.5 8.1h3.6l-.7 6.1 5.1-6.6H7.9l.7-5.8Z" fill="currentColor"/></svg>
+                <span id="runMainText">一键运行测试</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右：连接诊断 -->
+      <aside class="pane right">
+        <div class="pane-head">连接诊断 <span class="sub" id="diagState">已连接</span></div>
+        <div class="check-list">
+          <div class="check-item"><span class="ci ok">✓</span>管理台地址可达<span class="cv">482ms</span></div>
+          <div class="check-item"><span class="ci ok">✓</span>账号鉴权有效<span class="cv">admin</span></div>
+          <div class="check-item"><span class="ci ok">✓</span>规则文件解析<span class="cv">17 条</span></div>
+          <div class="check-item"><span class="ci warn">!</span>设备授权余量<span class="cv">15 台</span></div>
+          <div class="check-item"><span class="ci ok">✓</span>破坏性操作白名单<span class="cv">已启用</span></div>
+        </div>
+        <div class="empty">
+          <span class="pulse">⌁</span>
+          点击左侧测试域查看诊断<br>自动预检：地址可达、账号有效、License 余量、规则语法、白名单开关
+        </div>
+        <div class="tpl-card">
+          <div class="k">当前模板</div>
+          <div class="v" id="curTplName">未选择模板</div>
+          <div class="d" id="curTplDesc">在中间区域选择或保存一套模板，可一键复用执行模式、测试域与自动化策略。</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 用例清单 -->
+    <div class="cases-head">
+      <span class="ttl">用例清单</span>
+      <div class="search">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.3"/><path d="M10.2 10.2 13.6 13.6" stroke-linecap="round"/></svg>
+        <input id="q" placeholder="搜索编号或用例名…">
+      </div>
+      <button class="chip" id="chipFail">仅看失败</button>
+      <span class="count-hint" id="countHint">17 条 / 共 17 条</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:82px">编号</th><th>用例</th><th style="width:54px">通道</th>
+          <th style="width:52px">级别</th><th style="width:82px">状态</th>
+          <th style="width:66px;text-align:right">耗时</th><th style="width:32%">信息</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- 实时执行日志 -->
+    <div class="log-head">
+      <span class="caret">›</span><span class="ttl">实时执行日志</span>
+      <span class="sub">用例执行与接口报文输出</span>
+      <span class="spacer" style="flex:1"></span>
+      <button class="mini" id="btnCopyLog">复制日志</button>
+      <button class="mini" id="btnClearLog">清空</button>
+    </div>
+    <div class="log-body" id="logBody"></div>
+
+    <div class="statusbar">
+      <span id="statusText">完成：共 17 条 · 通过 17 · 失败 0 · 耗时 1204ms</span>
+      <span class="path" id="pathText">规则目录 D:\program\UniTest\rules · 模板目录 D:\program\UniTest\templates</span>
+    </div>
+  </div>
+
+  <div class="hint">效果图 v2 · 参考三栏工作台重做 · 可点 <b>模板下拉 / 存为模板 / 删除</b>、<b>▶⏸⏹↺</b>、<b>主题切换</b>、<b>导出 Excel</b>、<b>连接配置</b></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 连接配置 -->
+<div class="mask" id="mask">
+  <div class="dlg" role="dialog" aria-modal="true" aria-label="连接配置">
+    <div class="dlg-head">
+      <div><h3>连接配置</h3><div class="sub">连接信息保存在本机，修改后无需重新编译程序</div></div>
+      <button class="dlg-close" id="dlgClose" title="关闭"><svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <div class="row"><label>网站地址</label><input class="inp" id="fBase" value="https://mdm.example.com" spellcheck="false"></div>
+      <div class="row"><label>租户 ID</label><input class="inp" id="fTenant" value="mdm" spellcheck="false"></div>
+      <div class="row"><label>用户名</label><input class="inp" id="fUser" value="admin" spellcheck="false"></div>
+      <div class="row"><label>密码</label>
+        <div class="pwd-wrap"><input class="inp" id="fPwd" type="password" value="demo-password">
+          <button class="eye" id="eye" title="显示/隐藏密码"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.6 8s2.4-4 6.4-4 6.4 4 6.4 4-2.4 4-6.4 4S1.6 8 1.6 8Z"/><circle cx="8" cy="8" r="1.8"/></svg></button>
+        </div>
+      </div>
+      <div class="hint-line">留空表示不修改已保存的密码；自签证书也可直接连接</div>
+      <label class="check"><input type="checkbox" id="remember" checked>保存密码到本机（Windows DPAPI 加密，仅当前用户可解密）</label>
+      <div class="dlg-info">
+        配置文件：<code>C:\Users\VOIDL\AppData\Roaming\UniTest\config.json</code><br>
+        密码保护：Windows DPAPI 加密存储，界面与接口均不回显明文
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <span class="test-msg" id="testMsg"></span>
+      <button class="btn" id="btnTest">测试连接</button>
+      <button class="btn" id="dlgCancel">取消</button>
+      <button class="btn primary" id="dlgSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 存为模板 -->
+<div class="mask" id="tplMask">
+  <div class="dlg narrow" role="dialog" aria-modal="true" aria-label="存为模板">
+    <div class="dlg-head">
+      <div><h3>存为模板</h3><div class="sub">把当前这套配置保存下来，下次直接从下拉框选用</div></div>
+      <button class="dlg-close" id="tplClose" title="关闭"><svg width="11" height="11" viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    </div>
+    <div class="dlg-body">
+      <div class="row"><label>模板名称</label><input class="inp" id="tplName" placeholder="例如：周一晨间巡检" spellcheck="false"></div>
+      <div class="dlg-info" id="tplSummary"></div>
+    </div>
+    <div class="dlg-foot">
+      <span class="test-msg">保存位置：<code>templates/<名称>.json</code></span>
+      <button class="btn" id="tplCancel">取消</button>
+      <button class="btn primary" id="tplConfirm">保存模板</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CASES = [
+    { id: "LGN-01", name: "管理员登录并进入管理台", domain: "login", level: "P0", ms: 327 },
+    { id: "LGN-02", name: "未授权请求被拒绝", domain: "login", level: "P0", ms: 36 },
+    { id: "LGN-03", name: "会话可访问受保护资源", domain: "login", level: "P0", ms: 47 },
+    { id: "DEV-01", name: "设备列表可获取", domain: "device", level: "P0", ms: 51 },
+    { id: "DEV-02", name: "分页参数生效", domain: "device", level: "P0", ms: 96 },
+    { id: "DEV-03", name: "设备关键字段完整", domain: "device", level: "P0", ms: 53 },
+    { id: "DEV-04", name: "根组织筛选返回全量", domain: "device", level: "P1", ms: 93 },
+    { id: "DEV-05", name: "分页上限不超过请求条数", domain: "device", level: "P1", ms: 49 },
+    { id: "DEV-06", name: "设备标签列表可获取", domain: "device", level: "P2", ms: 50 },
+    { id: "DEV-07", name: "大页查询返回条数受限", domain: "device", level: "P2", ms: 80 },
+    { id: "USR-01", name: "组织内用户列表可获取", domain: "user", level: "P0", ms: 64 },
+    { id: "USR-02", name: "用户关键字段完整", domain: "user", level: "P0", ms: 53 },
+    { id: "POL-01", name: "策略列表可获取", domain: "policy", level: "P0", ms: 41 },
+    { id: "POL-02", name: "策略分页与字段一致", domain: "policy", level: "P1", ms: 40 },
+    { id: "CNF-01", name: "授权信息可读取", domain: "conf", level: "P0", ms: 42 },
+    { id: "CNF-02", name: "授权占用未超上限", domain: "conf", level: "P1", ms: 42 },
+    { id: "CNF-03", name: "授权到期时间可读取", domain: "conf", level: "P2", ms: 40 }
+  ];
+
+  var DOMAINS = [
+    { key: "all", label: "全部" },
+    { key: "login", label: "登录鉴权" },
+    { key: "device", label: "设备" },
+    { key: "policy", label: "策略" },
+    { key: "user", label: "用户与组织" },
+    { key: "conf", label: "系统设置" },
+    { key: "app", label: "应用", todo: true },
+    { key: "log", label: "日志与报表", todo: true },
+    { key: "custom", label: "定制与生态", todo: true }
+  ];
+
+  var SW_KEYS = ["trace", "retry", "safe", "autoExport", "log", "onlyFail"];
+
+  var BUILTINS = [
+    { id: "b-full", name: "全量回归", builtin: true, mode: "all", domain: "all", filter: "", par: 4, timeout: 15000,
+      sw: { trace: true, retry: false, safe: true, autoExport: false, log: true, onlyFail: false },
+      desc: "全部 17 条用例，保留失败截图与接口报文，屏蔽破坏性操作。" },
+    { id: "b-smoke", name: "P0 冒烟", builtin: true, mode: "p0", domain: "all", filter: "", par: 1, timeout: 10000,
+      sw: { trace: true, retry: true, safe: true, autoExport: false, log: false, onlyFail: false },
+      desc: "只跑 P0 核心链路，串行执行并开启一次失败重试。" },
+    { id: "b-inspect", name: "只读巡检", builtin: true, mode: "all", domain: "conf", filter: "", par: 2, timeout: 12000,
+      sw: { trace: false, retry: false, safe: true, autoExport: true, log: false, onlyFail: false },
+      desc: "聚焦系统设置与授权余量，跑完自动导出 Excel 报告。" },
+    { id: "b-device", name: "设备域专项", builtin: true, mode: "selected", domain: "device", filter: "DEV-", par: 4, timeout: 15000,
+      sw: { trace: true, retry: true, safe: true, autoExport: false, log: true, onlyFail: false },
+      desc: "只跑设备域 7 条，过滤关键字 DEV-，开启失败重试。" }
+  ];
+
+  var LS_TPL = "unitest.mockup.templates.v2";
+
+  function loadCustom() {
+    try { var v = JSON.parse(localStorage.getItem(LS_TPL) || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function saveCustom(list) {
+    try { localStorage.setItem(LS_TPL, JSON.stringify(list)); } catch (e) { /* file:// 下可能受限 */ }
+  }
+  function allTemplates() { return BUILTINS.concat(loadCustom()); }
+
+  var state = {
+    domain: "all", mode: "all", phase: "done",
+    results: {}, query: "", onlyFail: false, timer: null, elapsed: 0,
+    curTpl: "", dirty: false, theme: "light"
+  };
+  CASES.forEach(function (c) { state.results[c.id] = { status: "pass", ms: c.ms }; });
+  state.elapsed = CASES.reduce(function (a, c) { return a + c.ms; }, 0);
+
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var el = {
+    tbody: $("#tbody"), side: $("#sideList"), bar: $("#bar"), pct: $("#pct"),
+    sTotal: $("#sTotal"), sPass: $("#sPass"), sFail: $("#sFail"), sSkip: $("#sSkip"), sTime: $("#sTime"),
+    status: $("#statusText"), hint: $("#countHint"), q: $("#q"), chip: $("#chipFail"),
+    play: $("#btnPlay"), pause: $("#btnPause"), stop: $("#btnStop"), reset: $("#btnReset"),
+    dot: $("#envDot"), toast: $("#toast"), log: $("#logBody"),
+    tplSel: $("#tplSel"), tplState: $("#tplState"), curName: $("#curTplName"), curDesc: $("#curTplDesc")
+  };
+
+  /* ---------- 日志 ---------- */
+  function stamp() {
+    var d = new Date(), p = function (n) { return n < 10 ? "0" + n : "" + n; };
+    return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+  function appendLog(tag, text) {
+    var line = document.createElement("div");
+    line.className = "l";
+    line.innerHTML = '<span class="ts">[' + stamp() + ']</span> <span class="tag ' + tag + '">[' + tag + ']</span> ' +
+      String(text).replace(/[&<>]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[m]; });
+    el.log.appendChild(line);
+    while (el.log.children.length > 90) el.log.removeChild(el.log.firstChild);
+    el.log.scrollTop = el.log.scrollHeight;
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.className = "toast show";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.className = "toast"; }, 1700);
+  }
+
+  /* ---------- 配置读取 / 套用 ---------- */
+  function collectCfg() {
+    var sw = {};
+    SW_KEYS.forEach(function (k) { sw[k] = !!$('input[data-sw="' + k + '"]').checked; });
+    return {
+      mode: state.mode, domain: state.domain, filter: $("#fFilter").value.trim(),
+      par: $("#fPar").value.trim(), timeout: $("#fTimeout").value.trim(), sw: sw
+    };
+  }
+
+  function markDirty() {
+    state.dirty = true;
+    renderTplState();
+  }
+
+  function applyCfg(cfg, quiet) {
+    state.mode = cfg.mode || "all";
+    state.domain = cfg.domain || "all";
+    $("#fFilter").value = cfg.filter || "";
+    $("#fPar").value = cfg.par || "4";
+    $("#fTimeout").value = cfg.timeout || "15000";
+    SW_KEYS.forEach(function (k) {
+      var box = $('input[data-sw="' + k + '"]');
+      if (box) box.checked = !!(cfg.sw && cfg.sw[k]);
+    });
+    state.onlyFail = !!(cfg.sw && cfg.sw.onlyFail);
+    state.dirty = false;
+    renderModes(); renderSide(); renderTable(); stats(); renderTplState();
+    if (!quiet) appendLog("SYS", "策略已更新：模式=" + modeName(state.mode) + "，域=" + domainName(state.domain) +
+      "，并发 " + cfg.par + "，超时 " + cfg.timeout + "ms");
+  }
+
+  function modeName(m) { return { all: "全量回归", p0: "P0 冒烟", selected: "仅选中域" }[m] || m; }
+  function domainName(k) {
+    for (var i = 0; i < DOMAINS.length; i++) if (DOMAINS[i].key === k) return DOMAINS[i].label;
+    return k;
+  }
+
+  /* ---------- 模板 ---------- */
+  function renderTemplates() {
+    var list = allTemplates();
+    var html = '<option value="">常用测试模板 (' + list.length + ')</option>';
+    list.forEach(function (t) {
+      html += '<option value="' + t.id + '"' + (t.id === state.curTpl ? " selected" : "") + '>' +
+        t.name + (t.builtin ? " · 内置" : "") + "</option>";
+    });
+    el.tplSel.innerHTML = html;
+    el.tplSel.value = state.curTpl || "";
+    renderTplState();
+  }
+
+  function renderTplState() {
+    var t = findTpl(state.curTpl);
+    if (!t) {
+      el.tplState.textContent = "未选择模板";
+      el.tplState.className = "tpl-state";
+      el.curName.textContent = "未选择模板";
+      el.curDesc.textContent = "在中间区域选择或保存一套模板，可一键复用执行模式、测试域与自动化策略。";
+      return;
+    }
+    el.tplState.textContent = (t.builtin ? "内置模板" : "自定义模板") + (state.dirty ? " · 已修改" : " · 已应用");
+    el.tplState.className = "tpl-state" + (state.dirty ? " dirty" : "");
+    el.curName.textContent = t.name;
+    el.curDesc.textContent = t.desc || describeTpl(t);
+  }
+
+  function describeTpl(t) {
+    return modeName(t.mode) + " · " + domainName(t.domain) + " · 并发 " + t.par +
+      " · " + SW_KEYS.filter(function (k) { return t.sw && t.sw[k]; }).length + " 项策略开启";
+  }
+
+  function findTpl(id) {
+    if (!id) return null;
+    var list = allTemplates();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function openTplSave() {
+    var cfg = collectCfg();
+    $("#tplSummary").innerHTML =
+      "将保存：执行模式 <b>" + modeName(cfg.mode) + "</b> · 测试域 <b>" + domainName(cfg.domain) + "</b><br>" +
+      "规则过滤 <b>" + (cfg.filter || "无") + "</b> · 并发 <b>" + cfg.par + "</b> · 超时 <b>" + cfg.timeout + "ms</b><br>" +
+      "自动化策略 <b>" + SW_KEYS.filter(function (k) { return cfg.sw[k]; }).length + " 项开启</b>（" +
+      SW_KEYS.filter(function (k) { return cfg.sw[k]; }).map(swLabel).join("、") + "）";
+    var t = findTpl(state.curTpl);
+    $("#tplName").value = t && !state.dirty ? t.name + " 副本" : "我的模板 " + (loadCustom().length + 1);
+    $("#tplMask").classList.add("show");
+    $("#tplName").focus();
+    $("#tplName").select();
+  }
+  function swLabel(k) {
+    return { trace: "留痕", retry: "重试", safe: "跳过破坏性", autoExport: "自动导出", log: "报文日志", onlyFail: "仅看失败" }[k] || k;
+  }
+  function closeTplSave() { $("#tplMask").classList.remove("show"); }
+
+  function confirmTplSave() {
+    var name = $("#tplName").value.trim();
+    if (!name) { toast("请填写模板名称"); $("#tplName").focus(); return; }
+    var list = loadCustom();
+    var dup = list.filter(function (t) { return t.name === name; })[0];
+    var cfg = collectCfg();
+    var tpl = {
+      id: dup ? dup.id : "u-" + Date.now(),
+      name: name, builtin: false,
+      mode: cfg.mode, domain: cfg.domain, filter: cfg.filter, par: cfg.par, timeout: cfg.timeout,
+      sw: cfg.sw, desc: describeTpl(cfg)
+    };
+    if (dup) list = list.map(function (t) { return t.id === dup.id ? tpl : t; });
+    else list.push(tpl);
+    saveCustom(list);
+    state.curTpl = tpl.id;
+    state.dirty = false;
+    renderTemplates();
+    closeTplSave();
+    appendLog("TPL", (dup ? "已更新" : "已保存") + "模板「" + name + "」→ templates/" + name + ".json");
+    toast((dup ? "模板已更新：" : "模板已保存：") + name);
+  }
+
+  function deleteTpl() {
+    var t = findTpl(state.curTpl);
+    if (!t) { toast("请先在下拉框选择一个模板"); return; }
+    if (t.builtin) { toast("内置模板不可删除，可修改后另存为新模板"); return; }
+    saveCustom(loadCustom().filter(function (x) { return x.id !== t.id; }));
+    state.curTpl = "";
+    state.dirty = false;
+    renderTemplates();
+    appendLog("TPL", "已删除模板「" + t.name + "」，当前配置已保留");
+    toast("已删除模板：" + t.name + "（配置保留）");
+  }
+
+  /* ---------- 用例 ---------- */
+  function targetCases() {
+    var list = CASES.filter(function (c) {
+      if (state.domain !== "all" && c.domain !== state.domain) return false;
+      if (state.mode === "p0" && c.level !== "P0") return false;
+      if (state.mode === "selected" && state.domain === "all") return false;
+      var f = $("#fFilter").value.trim().toLowerCase();
+      if (f && c.id.toLowerCase().indexOf(f) < 0 && c.name.toLowerCase().indexOf(f) < 0) return false;
+      return true;
+    });
+    return list;
+  }
+
+  function countOf(key) {
+    if (key === "all") return CASES.length;
+    return CASES.filter(function (c) { return c.domain === key; }).length;
+  }
+
+  function renderSide() {
+    el.side.innerHTML = DOMAINS.map(function (d) {
+      var n = countOf(d.key);
+      if (d.todo && n === 0) return '<button class="side-item dim" disabled>' + d.label + '<span class="n">待接入</span></button>';
+      var act = state.domain === d.key ? " active" : "";
+      return '<button class="side-item' + act + '" data-key="' + d.key + '">' + d.label + '<span class="n">' + n + "</span></button>";
+    }).join("");
+    $$("#sideList [data-key]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.domain = b.getAttribute("data-key");
+        markDirty(); renderSide(); renderTable(); stats();
+        appendLog("SYS", "测试域切换为「" + domainName(state.domain) + "」");
+      });
+    });
+    $("#sideCount").textContent = CASES.length + " 条";
+  }
+
+  function renderModes() {
+    $$("#modes .mode").forEach(function (b) {
+      b.className = "mode" + (b.getAttribute("data-mode") === state.mode ? " on" : "");
+    });
+  }
+
+  function badge(r) {
+    if (!r || r.status === "idle") return '<span class="badge idle"><i></i>待运行</span>';
+    if (r.status === "running") return '<span class="badge running"><i></i>运行中</span>';
+    if (r.status === "pass") return '<span class="badge pass"><i></i>通过</span>';
+    if (r.status === "skip") return '<span class="badge skip"><i></i>跳过</span>';
+    return '<span class="badge fail"><i></i>失败</span>';
+  }
+
+  function visible() {
+    return targetCases().filter(function (c) {
+      if (state.onlyFail && !(state.results[c.id] && state.results[c.id].status === "fail")) return false;
+      if (state.query) {
+        var q = state.query.toLowerCase();
+        if (c.id.toLowerCase().indexOf(q) < 0 && c.name.toLowerCase().indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTable() {
+    var rows = visible();
+    el.tbody.innerHTML = rows.map(function (c) {
+      var r = state.results[c.id];
+      var cls = r && r.status === "fail" ? ' class="fail"' : "";
+      var ms = r && r.ms != null ? '<span class="ms">' + r.ms + "ms</span>" : "";
+      var msg = r && r.msg ? '<span class="msg">' + r.msg + "</span>" : "";
+      return "<tr" + cls + "><td class='mono'>" + c.id + "</td><td class='case-name'>" + c.name +
+        "</td><td><span class='kind'>API</span></td><td><span class='lvl " + c.level.toLowerCase() + "'>" + c.level +
+        "</span></td><td>" + badge(r) + "</td><td style='text-align:right'>" + ms + "</td><td>" + msg + "</td></tr>";
+    }).join("");
+    el.hint.textContent = rows.length + " 条 / 共 " + CASES.length + " 条";
+    el.chip.className = "chip" + (state.onlyFail ? " on" : "");
+  }
+
+  function stats() {
+    var pass = 0, fail = 0, skip = 0, ms = 0, n = 0, list = targetCases();
+    list.forEach(function (c) {
+      var r = state.results[c.id];
+      if (!r || r.status === "running" || r.status === "idle") return;
+      n++;
+      if (r.status === "pass") pass++;
+      else if (r.status === "skip") skip++;
+      else fail++;
+      ms += r.ms || 0;
+    });
+    el.sTotal.textContent = list.length;
+    el.sPass.textContent = pass;
+    el.sFail.textContent = fail;
+    el.sSkip.textContent = skip;
+    el.sTime.textContent = state.phase === "running" ? "—" : (ms / 1000).toFixed(2) + "s";
+    $("#tagPass").textContent = "通过 " + pass;
+    $("#tagPass").className = "tag" + (pass > 0 ? " ok" : "");
+    $("#tagFail").textContent = "失败 " + fail;
+    $("#tagFail").className = "tag" + (fail > 0 ? " bad" : "");
+    $("#tagSkip").textContent = "跳过 " + skip;
+    var pct = list.length ? Math.round(n / list.length * 100) : 0;
+    el.bar.style.width = pct + "%";
+    el.bar.style.background = fail > 0 ? "var(--bad)" : (state.phase === "paused" ? "var(--warn)" : "var(--ok)");
+    el.pct.textContent = pct + "%";
+    el.status.textContent = statusLine();
+  }
+
+  function setButtons() {
+    var p = state.phase;
+    el.play.disabled = p === "running";
+    el.pause.disabled = !(p === "running" || p === "paused");
+    el.stop.disabled = !(p === "running" || p === "paused");
+    el.pause.className = "icon-btn" + (p === "paused" ? " paused" : "");
+    el.dot.className = "dot" + (p === "idle" ? " idle" : "");
+    var main = $("#btnRunMain");
+    main.disabled = p === "running";
+    $("#runMainText").textContent = p === "running" ? "执行中…" : "一键运行测试";
+  }
+
+  function statusLine() {
+    if (state.phase === "running") {
+      var list = targetCases();
+      var finished = list.filter(function (c) {
+        var r = state.results[c.id];
+        return r && r.status !== "running" && r.status !== "idle";
+      }).length;
+      return "执行中 " + finished + "/" + list.length + " …";
+    }
+    if (state.phase === "paused") return "已暂停，可继续或停止";
+    if (state.phase === "stopped") return "已停止 · 保留已完成结果";
+    if (state.phase === "idle") return "就绪，点击 ▶ 开始执行";
+    var pass = 0, fail = 0;
+    targetCases().forEach(function (c) {
+      var r = state.results[c.id];
+      if (r && r.status === "pass") pass++;
+      if (r && r.status === "fail") fail++;
+    });
+    return "完成：共 " + targetCases().length + " 条 · 通过 " + pass + " · 失败 " + fail + " · 耗时 " + state.elapsed + "ms";
+  }
+
+  function tick() {
+    var list = targetCases();
+    var pending = list.filter(function (c) { var r = state.results[c.id]; return r && r.status === "running"; });
+    if (pending.length) return;
+    var next = null;
+    for (var i = 0; i < list.length; i++) {
+      var r = state.results[list[i].id];
+      if (!r || r.status === "idle") { next = list[i]; break; }
+    }
+    if (!next) { finish(); return; }
+    state.results[next.id] = { status: "running", ms: null };
+    renderTable(); stats(); el.status.textContent = statusLine();
+    appendLog("RUN", next.id + " " + next.name + " → GET /mdm/... (Bearer token)");
+    setTimeout(function () {
+      if (state.phase !== "running") return;
+      state.results[next.id] = { status: "pass", ms: next.ms };
+      renderTable(); stats(); el.status.textContent = statusLine();
+      if ($('input[data-sw="log"]').checked) appendLog("PASS", next.id + " 通过 · " + next.ms + "ms · 3 条断言全部命中");
+      var left = list.filter(function (c) {
+        var r = state.results[c.id];
+        return r && (r.status === "running" || r.status === "idle");
+      }).length;
+      if (left === 0) finish();
+    }, 110 + Math.random() * 150);
+  }
+
+  function finish() {
+    state.phase = "done";
+    clearInterval(state.timer);
+    state.elapsed = CASES.reduce(function (a, c) { return a + (state.results[c.id] ? state.results[c.id].ms || 0 : 0); }, 0);
+    setButtons(); stats(); renderTable();
+    el.status.textContent = statusLine();
+    appendLog("SYS", "执行完成 · 通过 " + el.sPass.textContent + " · 失败 " + el.sFail.textContent + " · 耗时 " + state.elapsed + "ms");
+    if ($('input[data-sw="autoExport"]').checked) appendLog("SYS", "自动导出 Excel → reports/UniTest-结果-" + new Date().toISOString().slice(0, 10) + ".xlsx");
+    toast("执行完成");
+  }
+
+  function run() {
+    if (state.phase === "running") return;
+    if (state.phase === "idle" || state.phase === "stopped") {
+      CASES.forEach(function (c) {
+        var r = state.results[c.id];
+        if (!r || r.status === "running") state.results[c.id] = { status: "idle", ms: null };
+      });
+    }
+    state.phase = "running";
+    setButtons(); stats();
+    el.status.textContent = statusLine();
+    appendLog("SYS", "开始执行 · 模板「" + (findTpl(state.curTpl) ? findTpl(state.curTpl).name : "临时配置") +
+      "」· 模式 " + modeName(state.mode) + " · " + targetCases().length + " 条用例");
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, 55);
+  }
+
+  function resetAll() {
+    clearInterval(state.timer);
+    CASES.forEach(function (c) { state.results[c.id] = { status: "idle", ms: null }; });
+    state.phase = "idle";
+    setButtons(); stats(); renderTable();
+    el.status.textContent = statusLine();
+    appendLog("SYS", "已重置全部结果，等待执行");
+  }
+
+  /* ---------- 事件 ---------- */
+  el.play.addEventListener("click", run);
+  $("#btnRunMain").addEventListener("click", run);
+  el.pause.addEventListener("click", function () {
+    if (state.phase === "running") {
+      state.phase = "paused"; clearInterval(state.timer);
+      setButtons(); stats(); el.status.textContent = statusLine();
+      appendLog("SYS", "已暂停");
+      toast("已暂停");
+    } else if (state.phase === "paused") {
+      state.phase = "running"; setButtons();
+      el.status.textContent = statusLine();
+      clearInterval(state.timer); state.timer = setInterval(tick, 55);
+      appendLog("SYS", "继续执行");
+      toast("继续执行");
+    }
+  });
+  el.stop.addEventListener("click", function () {
+    if (state.phase !== "running" && state.phase !== "paused") return;
+    state.phase = "stopped"; clearInterval(state.timer);
+    CASES.forEach(function (c) {
+      var r = state.results[c.id];
+      if (r && r.status === "running") state.results[c.id] = { status: "idle", ms: null };
+    });
+    setButtons(); stats(); renderTable(); el.status.textContent = statusLine();
+    appendLog("SYS", "已停止 · 保留已完成结果");
+    toast("已停止");
+  });
+  el.reset.addEventListener("click", function () { resetAll(); toast("已重置"); });
+
+  el.q.addEventListener("input", function () { state.query = this.value.trim(); renderTable(); });
+  el.chip.addEventListener("click", function () {
+    state.onlyFail = !state.onlyFail;
+    var box = $('input[data-sw="onlyFail"]'); if (box) box.checked = state.onlyFail;
+    renderTable(); markDirty();
+  });
+
+  $$("#modes .mode").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.mode = b.getAttribute("data-mode");
+      renderModes(); renderTable(); stats(); markDirty();
+      appendLog("SYS", "执行模式 → " + modeName(state.mode) + "（" + targetCases().length + " 条）");
+    });
+  });
+  $$('#swGrid input[type="checkbox"]').forEach(function (box) {
+    box.addEventListener("change", function () {
+      if (box.getAttribute("data-sw") === "onlyFail") { state.onlyFail = box.checked; renderTable(); }
+      markDirty();
+      appendLog("SYS", "策略「" + swLabel(box.getAttribute("data-sw")) + "」→ " + (box.checked ? "开启" : "关闭"));
+    });
+  });
+  ["#fFilter", "#fPar", "#fTimeout"].forEach(function (s) {
+    $(s).addEventListener("input", function () { markDirty(); renderTable(); stats(); });
+  });
+
+  $("#sideAll").addEventListener("click", function () {
+    state.domain = "all"; state.mode = "all";
+    renderSide(); renderModes(); renderTable(); stats(); markDirty();
+    appendLog("SYS", "全选：恢复全量回归");
+  });
+  $("#sideNone").addEventListener("click", function () {
+    state.mode = "selected"; state.domain = "all";
+    renderSide(); renderModes(); renderTable(); stats(); markDirty();
+    appendLog("SYS", "全不选：当前不执行任何用例");
+  });
+
+  /* 模板事件 */
+  el.tplSel.addEventListener("change", function () {
+    var id = this.value;
+    state.curTpl = id;
+    var t = findTpl(id);
+    if (!t) {
+      state.dirty = false; renderTplState();
+      appendLog("TPL", "已取消模板选择，保留当前配置");
+      return;
+    }
+    applyCfg(t, true);
+    appendLog("TPL", "套用模板「" + t.name + "」→ " + describeTpl(t));
+    toast("已套用模板：" + t.name);
+  });
+  $("#btnTplSave").addEventListener("click", openTplSave);
+  $("#tplConfirm").addEventListener("click", confirmTplSave);
+  $("#tplCancel").addEventListener("click", closeTplSave);
+  $("#tplClose").addEventListener("click", closeTplSave);
+  $("#tplMask").addEventListener("click", function (e) { if (e.target === this) closeTplSave(); });
+  $("#tplName").addEventListener("keydown", function (e) { if (e.key === "Enter") confirmTplSave(); });
+  $("#btnTplDel").addEventListener("click", deleteTpl);
+
+  /* 主题 */
+  $$("#themeSeg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-theme");
+      $$("#themeSeg button").forEach(function (x) { x.className = x === b ? "on" : ""; });
+      var resolved = t === "auto" ? "light" : t;
+      document.documentElement.setAttribute("data-theme", resolved);
+      state.theme = t;
+      appendLog("SYS", "界面主题 → " + (t === "auto" ? "自动（跟随系统：浅色）" : (t === "light" ? "浅色" : "深色")));
+    });
+  });
+
+  /* 其它按钮 */
+  $("#btnExport").addEventListener("click", function () {
+    var n = CASES.filter(function (c) {
+      var r = state.results[c.id];
+      return r && r.status !== "idle" && r.status !== "running";
+    }).length;
+    var msg = "导出 " + n + " 条结果 → UniTest-结果-" + new Date().toISOString().slice(0, 10) + ".xlsx";
+    appendLog("SYS", msg);
+    toast(msg);
+  });
+  $("#btnReload").addEventListener("click", function () {
+    appendLog("SYS", "重新加载 rules/*.json → 17 条用例，语法校验通过");
+    toast("规则已重新加载：17 条");
+  });
+  $("#btnPick").addEventListener("click", function () { toast("选择规则文件（演示）→ rules/02-device.json"); });
+  $("#btnClearRules").addEventListener("click", function () {
+    $("#fFilter").value = ""; markDirty(); renderTable(); stats();
+    appendLog("SYS", "已清除规则过滤条件");
+    toast("已清除过滤条件");
+  });
+  $("#btnCopyLog").addEventListener("click", function () { toast("已复制 " + el.log.children.length + " 行日志"); });
+  $("#btnClearLog").addEventListener("click", function () { el.log.innerHTML = ""; toast("日志已清空"); });
+
+  /* 连接配置 */
+  var mask = $("#mask"), testMsg = $("#testMsg");
+  function openCfg() { mask.classList.add("show"); testMsg.className = "test-msg"; testMsg.textContent = ""; }
+  function closeCfg() { mask.classList.remove("show"); }
+  $("#btnCfg").addEventListener("click", openCfg);
+  $("#dlgClose").addEventListener("click", closeCfg);
+  $("#dlgCancel").addEventListener("click", closeCfg);
+  mask.addEventListener("click", function (e) { if (e.target === mask) closeCfg(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      if ($("#tplMask").classList.contains("show")) closeTplSave();
+      else if (mask.classList.contains("show")) closeCfg();
+    }
+  });
+  $("#eye").addEventListener("click", function () {
+    var p = $("#fPwd"), show = p.type === "password";
+    p.type = show ? "text" : "password";
+    this.style.color = show ? "var(--muted)" : "";
+  });
+  $("#btnTest").addEventListener("click", function () {
+    testMsg.className = "test-msg"; testMsg.textContent = "正在验证连接…";
+    setTimeout(function () {
+      testMsg.className = "test-msg ok";
+      testMsg.textContent = "✓ 连接成功（移动设备管控平台 · 482ms）";
+    }, 650);
+  });
+  $("#dlgSave").addEventListener("click", function () {
+    var base = $("#fBase").value.replace(/^https?:\/\//, "");
+    var tenant = $("#fTenant").value || "mdm";
+    var user = $("#fUser").value || "admin";
+    $("#envMini").textContent = base + " · " + tenant + " / " + user;
+    closeCfg();
+    appendLog("SYS", "连接信息已保存（密码 DPAPI 加密）→ " + base);
+    toast("连接信息已保存到本机");
+  });
+
+  /* 初始 */
+  appendLog("SYS", "UniTest 引擎初始化完成，已从 rules/ 载入 17 条用例。");
+  appendLog("SYS", "接入管理台：mdm/settings/personality/loginPageInfo → RSA 登录成功，Bearer token 已缓存。");
+  appendLog("SYS", "上一轮执行完成：17 条全部通过，耗时 1204ms。模板目录 templates/ 已就绪。");
+  renderTemplates();
+  renderSide(); renderModes(); renderTable(); stats(); setButtons();
+  el.status.textContent = statusLine();
+})();
+</script>
+</body>
+</html>

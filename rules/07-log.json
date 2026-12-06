@@ -1,0 +1,116 @@
+{
+  "domain": "log",
+  "title": "日志",
+  "cases": [
+    {
+      "id": "LOG-01",
+      "name": "应用日志可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "应用日志总数为 0，环境可能没有日志数据" },
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "应用日志返回空数组" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-02",
+      "name": "应用日志字段契约完整",
+      "level": "P0",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].appName", "op": "not_empty", "msg": "首条日志缺少应用名称" },
+            { "path": "rows[0].deviceName", "op": "not_empty", "msg": "首条日志缺少设备名称" },
+            { "path": "rows[0].createTime", "op": "not_empty", "msg": "首条日志缺少产生时间" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-03",
+      "name": "应用日志分页生效",
+      "level": "P1",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "2", "offset": "0" } },
+          "save": { "logTotal": "total" },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 1, "msg": "日志不足 2 条，无法校验翻页" }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "2", "offset": "1" } },
+          "assert": [
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "offset=1 返回空页" },
+            { "path": "rows", "op": "len_lt", "value": 3, "msg": "limit=2 却返回超过 2 行" },
+            { "path": "total", "op": "eq", "value": "${logTotal}", "msg": "翻页后 total 发生变化，分页统计不稳定" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-04",
+      "name": "调试日志可获取",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/debugLog", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "调试日志总数为 0" },
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "调试日志返回空数组" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-05",
+      "name": "调试日志字段契约完整",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/debugLog", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].fileName", "op": "not_empty", "msg": "首条调试日志缺少文件名" },
+            { "path": "rows[0].loginId", "op": "not_empty", "msg": "首条调试日志缺少上报账号" },
+            { "path": "rows[0].os", "op": "not_empty", "msg": "首条调试日志缺少系统类型" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-06",
+      "name": "日志时间格式规范",
+      "level": "P2",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "1", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].createTime", "op": "contains", "value": "-", "msg": "日志时间不是 yyyy-MM-dd 格式" },
+            { "path": "rows[0].createTime", "op": "contains", "value": ":", "msg": "日志时间缺少时分秒" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LOG-07",
+      "name": "日志总数与分页关系正确",
+      "level": "P2",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/logs/appLog", "query": { "limit": "5", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 5, "msg": "日志总数不超过 5，无法校验分页" },
+            { "path": "rows", "op": "len_lt", "value": 6, "msg": "limit=5 却返回超过 5 行" }
+          ]
+        }
+      ]
+    }
+  ]
+}

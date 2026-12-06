@@ -1,0 +1,169 @@
+{
+  "domain": "conf",
+  "title": "系统设置",
+  "cases": [
+    {
+      "id": "CNF-01",
+      "name": "授权信息可读取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.licenseResult",
+              "op": "eq",
+              "value": true,
+              "msg": "授权校验未通过"
+            },
+            {
+              "path": "emmLicenseInfo.deviceCount",
+              "op": "gt",
+              "value": 0,
+              "msg": "授权设备上限为 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-02",
+      "name": "授权占用未超上限",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "save": {
+            "cap": "emmLicenseInfo.deviceCount"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.currentCount",
+              "op": "lte",
+              "value": "${cap}",
+              "msg": "已占用设备超过授权上限"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-03",
+      "name": "授权到期时间可读取",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.upTime",
+              "op": "not_empty",
+              "msg": "授权到期时间为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-04",
+      "name": "授权客户名可读取",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.customerName",
+              "op": "not_empty",
+              "msg": "授权客户名为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-05",
+      "name": "授权终端类型覆盖 Android",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.terminalType",
+              "op": "contains",
+              "value": "android",
+              "msg": "授权终端类型不含 android"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-06",
+      "name": "授权剩余天数大于零",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/settings/license"
+          },
+          "assert": [
+            {
+              "path": "emmLicenseInfo.countDownDays",
+              "op": "gt",
+              "value": 0,
+              "msg": "授权已过期或剩余天数为 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CNF-07",
+      "name": "签名证书列表可获取",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/certificate",
+            "query": {
+              "limit": "20",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 0,
+              "msg": "证书库为 0，应用签名可能不可用"
+            },
+            {
+              "path": "rows[0].certName",
+              "op": "not_empty",
+              "msg": "证书名称为空"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

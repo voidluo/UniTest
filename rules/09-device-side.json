@@ -1,0 +1,80 @@
+{
+  "domain": "device_side",
+  "title": "设备侧（ADB）",
+  "cases": [
+    {
+      "id": "DS-01",
+      "name": "设备 shell 通道可用",
+      "level": "P0",
+      "kind": "ADB",
+      "steps": [
+        {
+          "name": "回声测试",
+          "adb": { "shell": "echo UNITEST_OK" },
+          "assert": [
+            { "path": "output", "op": "contains", "value": "UNITEST_OK", "msg": "shell 通道未返回预期内容" },
+            { "path": "exitCode", "op": "eq", "value": 0, "msg": "命令退出码非 0" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-02",
+      "name": "设备型号可读取",
+      "level": "P0",
+      "kind": "ADB",
+      "steps": [
+        {
+          "adb": { "shell": "getprop ro.product.model" },
+          "assert": [
+            { "path": "output", "op": "not_empty", "msg": "读不到设备型号，可能未授权调试" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-03",
+      "name": "Android 版本可读取",
+      "level": "P1",
+      "kind": "ADB",
+      "steps": [
+        {
+          "adb": { "shell": "getprop ro.build.version.release" },
+          "assert": [
+            { "path": "output", "op": "not_empty", "msg": "读不到系统版本" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-04",
+      "name": "设备管理员状态可查询",
+      "level": "P1",
+      "kind": "ADB",
+      "steps": [
+        {
+          "adb": { "shell": "dpm list-owners" },
+          "assert": [
+            { "path": "output", "op": "not_empty", "msg": "dpm 无输出，设备可能不支持或未就绪" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DS-05",
+      "name": "第三方应用数量可统计",
+      "level": "P2",
+      "kind": "ADB",
+      "steps": [
+        {
+          "name": "统计包数量",
+          "adb": { "shell": "pm list packages -3 | wc -l" },
+          "save": { "pkgCount": "output" },
+          "assert": [
+            { "path": "output", "op": "not_empty", "msg": "统计命令无输出" }
+          ]
+        }
+      ]
+    }
+  ]
+}

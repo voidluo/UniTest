@@ -1,0 +1,349 @@
+{
+  "domain": "device",
+  "title": "设备",
+  "cases": [
+    {
+      "id": "DEV-01",
+      "name": "设备列表可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "10",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 0,
+              "msg": "设备总数为 0，环境可能未纳管设备"
+            },
+            {
+              "path": "rows",
+              "op": "len_gt",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-02",
+      "name": "分页参数生效",
+      "level": "P0",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "2",
+              "offset": "0"
+            }
+          },
+          "save": {
+            "firstId": "rows[0].deviceId"
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 1,
+              "msg": "设备不足 2 台，无法校验翻页"
+            }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "2",
+              "offset": "1"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].deviceId",
+              "op": "ne",
+              "value": "${firstId}",
+              "msg": "offset=1 与 offset=0 首条设备相同，分页可能未生效"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-03",
+      "name": "设备关键字段完整",
+      "level": "P0",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "20",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].deviceId",
+              "op": "gt",
+              "value": 0,
+              "msg": "设备缺少 deviceId"
+            },
+            {
+              "path": "rows[0].deviceName",
+              "op": "not_empty",
+              "msg": "首台设备名称为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-04",
+      "name": "根组织筛选返回全量",
+      "level": "P1",
+      "steps": [
+        {
+          "name": "取全量设备总数",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "1"
+            }
+          },
+          "save": {
+            "allTotal": "total"
+          }
+        },
+        {
+          "name": "按根组织筛选",
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "1",
+              "groupId": "1"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "eq",
+              "value": "${allTotal}",
+              "msg": "根组织 groupId=1 应返回全部设备"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-05",
+      "name": "分页上限不超过请求条数",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "5"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows",
+              "op": "len_lt",
+              "value": 6,
+              "msg": "limit=5 却返回超过 5 行"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-06",
+      "name": "设备标签列表可获取",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/labels/1/all",
+            "query": {
+              "limit": "50"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows",
+              "op": "len_gte",
+              "value": 0
+            },
+            {
+              "path": "rows[0].name",
+              "op": "not_empty",
+              "msg": "标签名称为空"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-07",
+      "name": "大页查询返回条数受限",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "50",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "status",
+              "op": "eq",
+              "value": 200
+            },
+            {
+              "path": "rows",
+              "op": "len_lt",
+              "value": 51,
+              "msg": "limit=50 却返回超过 50 行"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-08",
+      "name": "设备状态与所属组织可读",
+      "level": "P1",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "20",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].status",
+              "op": "not_empty",
+              "msg": "首台设备缺少状态"
+            },
+            {
+              "path": "rows[0].groupName",
+              "op": "not_empty",
+              "msg": "首台设备缺少所属组织名称"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-09",
+      "name": "设备总数与分页关系正确",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "5",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "total",
+              "op": "gt",
+              "value": 5,
+              "msg": "设备总数不超过 5，无法校验分页"
+            },
+            {
+              "path": "rows",
+              "op": "len_lt",
+              "value": 6,
+              "msg": "limit=5 却返回超过 5 行"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-10",
+      "name": "设备关联用户信息可读",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "20",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows[0].userName",
+              "op": "not_empty",
+              "msg": "首台设备缺少关联用户名"
+            },
+            {
+              "path": "rows[0].groupId",
+              "op": "not_empty",
+              "msg": "首台设备缺少组织 id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DEV-11",
+      "name": "单条分页只返回一行",
+      "level": "P2",
+      "steps": [
+        {
+          "request": {
+            "method": "GET",
+            "path": "/mdm/devices",
+            "query": {
+              "limit": "1",
+              "offset": "0"
+            }
+          },
+          "assert": [
+            {
+              "path": "rows",
+              "op": "len_eq",
+              "value": 1,
+              "msg": "limit=1 却返回多行"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

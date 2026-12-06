@@ -1,0 +1,87 @@
+{
+  "domain": "report",
+  "title": "报表",
+  "cases": [
+    {
+      "id": "RPT-01",
+      "name": "报表定义列表可获取",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/reports", "query": { "limit": "20", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "报表定义为空" },
+            { "path": "rows[0].id", "op": "not_empty", "msg": "报表缺少 id" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RPT-02",
+      "name": "报表定义字段契约完整",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/reports", "query": { "limit": "20", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].reportName", "op": "not_empty", "msg": "报表名称资源键为空" },
+            { "path": "rows[0].reportType", "op": "not_empty", "msg": "报表类型为空" },
+            { "path": "rows[0].reportType", "op": "contains", "value": ".", "msg": "报表类型不是 类别.名称 的形式" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RPT-03",
+      "name": "黑白名单报表数据可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/reports/appBwlistList/data", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "黑白名单报表无数据" },
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "黑白名单报表返回空数组" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RPT-04",
+      "name": "报表数据字段契约完整",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/reports/appBwlistList/data", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].name", "op": "not_empty", "msg": "报表记录缺少名称" },
+            { "path": "rows[0].escapeType", "op": "not_empty", "msg": "报表记录缺少黑白名单类型" },
+            { "path": "rows[0].packageName", "op": "not_empty", "msg": "报表记录缺少包名" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RPT-05",
+      "name": "报表数据分页生效",
+      "level": "P2",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": { "method": "GET", "path": "/mdm/reports/appBwlistList/data", "query": { "limit": "2", "offset": "0" } },
+          "save": { "rptTotal": "total" },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 1, "msg": "报表数据不足 2 条，无法校验翻页" }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": { "method": "GET", "path": "/mdm/reports/appBwlistList/data", "query": { "limit": "2", "offset": "1" } },
+          "assert": [
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "offset=1 返回空页" },
+            { "path": "total", "op": "eq", "value": "${rptTotal}", "msg": "翻页后 total 变化" }
+          ]
+        }
+      ]
+    }
+  ]
+}

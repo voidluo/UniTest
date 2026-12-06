@@ -1,0 +1,369 @@
+{
+  "checks": [
+    {
+      "name": "标题与品牌可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三栏工作台存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例表 17 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例表无内部滚动截断",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "初始 17 条通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "状态栏与统计条总数一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日志非空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "开关网格 6 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "执行模式卡片 3 张",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模板下拉含 4 个内置 + 1 占位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "下拉占位显示模板数量",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "套用 P0 冒烟后模式卡片切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "P0 冒烟只显示 10 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "右栏当前模板名同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模板状态显示已应用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重试开关被模板打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日志追加 TPL 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "套用模板后状态栏同步",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改动配置后标记已修改",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "存为模板对话框打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对话框摘要含执行模式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对话框摘要含自动化策略",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后对话框关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模板下拉新增一项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "占位数量更新为 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后自动选中新模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "右栏显示自定义模板名",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日志写入保存记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "模板已持久化到 localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后自定义模板仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新后回到全量 17 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "内置模板不可删除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "内置模板仍在下拉",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "找到自定义模板 value",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后下拉恢复 5 项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后未选择模板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除后当前配置保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全选恢复 17 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "深色主题生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "深色下开启态开关仍为绿色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回浅色主题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重置后全部待运行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重置后进度 0%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重置后通过数归零",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行中播放按钮禁用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行中暂停可用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行中主按钮禁用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "运行中状态文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日志出现 RUN 或 PASS",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "暂停后状态文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "暂停后暂停按钮高亮",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "停止后状态文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "停止后播放恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出提示含 xlsx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切到设备域显示 7 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "域名同步计数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搜索 DEV-0 命中 7 条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "连接配置对话框打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "网站地址已回填",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用户名已回填",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "密码默认掩码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "效果图源码无真实密码",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "点击眼睛后密码可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "测试连接返回成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后对话框关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后环境信息更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Esc 可关闭对话框",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无未捕获 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无 console.error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无失败请求",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无 HTTP 4xx/5xx",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "passed": "71/71",
+    "failed": [],
+    "hooks": {
+      "pageerror": 0,
+      "console": 0,
+      "requestfailed": 0,
+      "http": 0
+    }
+  }
+}

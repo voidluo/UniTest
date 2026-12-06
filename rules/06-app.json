@@ -1,0 +1,99 @@
+{
+  "domain": "app",
+  "title": "应用",
+  "cases": [
+    {
+      "id": "APP-01",
+      "name": "应用列表可获取",
+      "level": "P0",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "应用总数为 0，应用库可能为空" },
+            { "path": "rows", "op": "len_gt", "value": 0, "msg": "应用列表返回空数组" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP-02",
+      "name": "应用字段契约完整",
+      "level": "P0",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "20", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].id", "op": "not_empty", "msg": "首条应用缺少 id" },
+            { "path": "rows[0].name", "op": "not_empty", "msg": "首条应用名称为空" },
+            { "path": "rows[0].pkgname", "op": "not_empty", "msg": "首条应用包名为空" },
+            { "path": "rows[0].version", "op": "not_empty", "msg": "首条应用版本号为空" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP-03",
+      "name": "应用分页生效",
+      "level": "P1",
+      "steps": [
+        {
+          "name": "第一页",
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "2", "offset": "0" } },
+          "save": { "firstAppId": "rows[0].id" },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 1, "msg": "应用不足 2 个，无法校验翻页" }
+          ]
+        },
+        {
+          "name": "第二页",
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "2", "offset": "1" } },
+          "assert": [
+            { "path": "rows[0].id", "op": "ne", "value": "${firstAppId}", "msg": "offset=1 与 offset=0 首条应用相同，分页可能未生效" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP-04",
+      "name": "应用分类可获取",
+      "level": "P1",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/apps/category", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 0, "msg": "应用分类为空" },
+            { "path": "rows[0].name", "op": "not_empty", "msg": "分类名称为空" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP-05",
+      "name": "应用包名符合反向域名规范",
+      "level": "P2",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "10", "offset": "0" } },
+          "assert": [
+            { "path": "rows[0].pkgname", "op": "contains", "value": ".", "msg": "包名不含 .，不是合法的反向域名格式" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "APP-06",
+      "name": "应用总数与分页关系正确",
+      "level": "P2",
+      "steps": [
+        {
+          "request": { "method": "GET", "path": "/mdm/apps/app", "query": { "limit": "5", "offset": "0" } },
+          "assert": [
+            { "path": "total", "op": "gt", "value": 5, "msg": "应用总数不超过 5，无法校验分页关系" },
+            { "path": "rows", "op": "len_lt", "value": 6, "msg": "limit=5 却返回超过 5 行" }
+          ]
+        }
+      ]
+    }
+  ]
+}

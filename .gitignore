@@ -1,0 +1,28 @@
+# 构建产物
+/dist/
+
+# 本地探测脚本与参考代码（调试痕迹，不入库）
+/.probe/
+/.ref/
+
+# 运行产物
+/reports/
+/templates/
+/startup.log
+
+# 配置与凭据
+/config/local.yaml
+*.env
+
+# 截图：含真实环境信息（域名 / 设备序列号），不入库
+/design/*.png
+/web_tests/*.png
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+*.swp
+
+# 项目工作记忆（含环境信息，不入库）
+/.workbuddy/
+/web_tests/*.json
